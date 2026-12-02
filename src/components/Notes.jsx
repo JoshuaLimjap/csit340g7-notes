@@ -5,6 +5,8 @@ const API_URL = import.meta.env.VITE_API_URL
 
 function Notes() {
   const [notes, setNotes] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [form, setForm] = useState(() => {
     const savedDraft = localStorage.getItem('draft')
     return savedDraft ? JSON.parse(savedDraft) : { title: '', body: '' }
@@ -14,9 +16,16 @@ function Notes() {
 
   useEffect(() => {
     async function loadNotes() {
-      const res = await fetch(API_URL + '/notes')
-      const data = await res.json()
-      setNotes(data)
+      try {
+        const res = await fetch(API_URL + '/notes')
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const data = await res.json()
+        setNotes(data)
+      } catch (err) {
+        setError(err.message)
+      } finally {
+        setLoading(false)
+      }
     }
 
     loadNotes()
@@ -112,6 +121,8 @@ function Notes() {
         <h2 className="mb-6 text-[22px] font-normal text-[#4d4d4d]">
           All notes
         </h2>
+        {loading && <p className="mb-4 text-[#949494]">Loading notes...</p>}
+        {error && <p className="mb-4 text-[#b83f45]">Error: {error}</p>}
         <ul className="grid grid-cols-3 items-start gap-6">
           {visibleNotes.map((note) => (
             <li
