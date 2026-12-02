@@ -1,0 +1,9 @@
+[33m397ba44[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m feat: add a large text setting with context
+[33m14f0c7c[m feat: save the large text setting
+[33mcb7aed4[m perf: skip rerendering unchanged note cards
+[33m23b0a1f[m feat: load saved notes with lazy initialization
+[33md20f9ee[m feat: save notes to localStorage
+[33m5d55fa7[m chore: start lab 6
+[33m37838b6[m feat: complete notes app lab
+[33m4a5a7eb[m chore: replace YOUR NAME with Joshua Kent Niño Limjap
+[33m9ddd960[m feat: add static notes layout
